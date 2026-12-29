@@ -1,0 +1,14 @@
+name = "juliarufinohair"
+compatibility_date = "2026-10-01"
+pages_build_output_dir = "dist"
+
+# Textos, login e sessões
+[[d1_databases]]
+binding = "DB"
+database_name = "julia-rufino"
+database_id = "e7e74a44-f014-47c2-b2a7-a9823e0a78dc"
+
+# Fotos enviadas pelo painel
+[[kv_namespaces]]
+binding = "FOTOS"
+id = "81f2a677bba346d692a11f8a0148ee65"

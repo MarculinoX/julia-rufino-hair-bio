@@ -1,0 +1,16 @@
+{
+  "name": "julia-rufino-hair",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "banco:local": "wrangler d1 execute julia-rufino --local --file=server/schema.sql",
+    "senha:local": "node scripts/senha.mjs --local",
+    "testar": "npm run build && wrangler pages dev --port 8788",
+    "senha": "node scripts/senha.mjs --remote",
+    "publicar": "npm run build && wrangler pages deploy --branch main"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}

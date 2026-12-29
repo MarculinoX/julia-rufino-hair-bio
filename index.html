@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Júlia Rufino Hair · Penteados & Alinhamento Capilar em Juazeiro do Norte</title>
+  <meta name="description" content="Penteados, coques, tranças nagô, penteados de noiva e alinhamento capilar em Juazeiro do Norte – CE. Agende seu horário pelo WhatsApp.">
+  <meta name="theme-color" content="#fcf8f5">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Júlia Rufino Hair · Penteados & Alinhamento Capilar">
+  <meta property="og:description" content="Beleza, elegância e acabamento impecável. Agende pelo WhatsApp. Juazeiro do Norte – CE.">
+  <meta property="og:image" content="assets/brand/og.jpg">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Quicksand:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    // aplica tema e animações antes de desenhar a página (padrão: claro, animado)
+    (function (h) {
+      var p = {};
+      try { p = JSON.parse(localStorage.getItem("juliarufino:prefs")) || {}; } catch (e) {}
+      h.dataset.theme = p.theme === "dark" ? "dark" : "light";
+      h.dataset.motion = p.motion === "off" ? "off" : "on";
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- Aparência -->
+    <div class="prefs" data-prefs></div>
+
+    <!-- ===== Topo ===== -->
+    <header class="hero" id="topo">
+      <div class="hero__medal" aria-hidden="true">
+        <img class="monogram" src="assets/brand/monograma.png" alt="" width="640" height="522">
+      </div>
+      <h1 class="hero__brand" data-bind="brand">Júlia Rufino Hair</h1>
+      <p class="hero__tagline" data-bind="tagline">Penteados <span class="amp">&amp;</span> Alinhamento Capilar</p>
+      <p class="hero__roles" data-bind="roles"></p>
+
+      <div class="hero__meta">
+        <span class="status" id="openStatus"></span>
+        <span class="rating" id="rating"></span>
+      </div>
+
+      <div class="hero__actions">
+        <button class="btn btn--primary btn--lg" data-action="book">
+          <span data-icon="calendar"></span> Agendar horário
+        </button>
+        <div class="hero__row">
+          <a class="btn btn--soft" id="waLink" target="_blank" rel="noopener"><span data-icon="whatsapp"></span> WhatsApp</a>
+          <a class="btn btn--soft" id="mapsLink" target="_blank" rel="noopener"><span data-icon="route"></span> Como chegar</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Aviso / destaque -->
+    <div id="announcement"></div>
+
+    <!-- Atalhos -->
+    <nav class="quicknav" aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#noivas">Noivas</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#local">Local</a>
+    </nav>
+
+    <main>
+      <!-- ===== Serviços ===== -->
+      <section class="section" id="servicos">
+        <div class="section__head">
+          <p class="eyebrow">Para cada ocasião</p>
+          <h2>Serviços <em><span class="amp">&amp;</span> penteados</em></h2>
+          <p class="section__lead">Toque em <b>+</b> para escolher seus serviços e montar seu agendamento.</p>
+        </div>
+        <div class="tabs" role="tablist" id="catTabs"></div>
+        <div id="serviceList"></div>
+        <p class="pricenote" id="priceNote"></p>
+      </section>
+
+      <!-- ===== Trabalhos ===== -->
+      <section class="section section--wide" id="trabalhos">
+        <div class="section__head">
+          <p class="eyebrow">Portfólio</p>
+          <h2>Trabalhos <em><span class="amp">&amp;</span> inspirações</em></h2>
+        </div>
+        <div id="galleryList"></div>
+      </section>
+
+      <!-- ===== Noivas ===== -->
+      <section class="section" id="noivas">
+        <div class="section__head">
+          <p class="eyebrow">Para o grande dia</p>
+          <h2>Penteados <em>de noiva</em></h2>
+        </div>
+        <div id="bridalCard"></div>
+      </section>
+
+      <!-- ===== Novidades ===== -->
+      <section class="section" id="novidades" hidden>
+        <div class="section__head">
+          <p class="eyebrow">Fique por dentro</p>
+          <h2>Novidades</h2>
+        </div>
+        <div class="posts" id="postList"></div>
+      </section>
+
+      <!-- ===== Cursos ===== -->
+      <section class="section" id="cursos" hidden>
+        <div class="section__head">
+          <p class="eyebrow">Aprenda com Júlia</p>
+          <h2>Cursos <em><span class="amp">&amp;</span> formações</em></h2>
+        </div>
+        <div id="courseList"></div>
+      </section>
+
+      <!-- ===== Depoimentos ===== -->
+      <section class="section section--wide" id="depoimentos" hidden>
+        <div class="section__head">
+          <p class="eyebrow">Quem já veio</p>
+          <h2>O que dizem <em>por aí</em></h2>
+        </div>
+        <div class="reel" id="testimonialList"></div>
+      </section>
+
+      <!-- ===== Sobre ===== -->
+      <section class="section" id="sobre">
+        <div class="about">
+          <div class="about__photo" id="aboutPhoto"></div>
+          <div class="about__text">
+            <p class="eyebrow">Sobre</p>
+            <h2>Prazer, <em data-bind="nickname">Júlia</em></h2>
+            <div id="aboutText"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Como funciona ===== -->
+      <section class="section" id="como-funciona">
+        <div class="section__head">
+          <p class="eyebrow">Antes de agendar</p>
+          <h2>Como <em>funciona</em></h2>
+        </div>
+        <ol class="steps" id="steps"></ol>
+        <div class="policy" id="policy"></div>
+      </section>
+
+      <!-- ===== Cuidados & dúvidas ===== -->
+      <section class="section" id="duvidas">
+        <div class="section__head">
+          <p class="eyebrow">Para aproveitar melhor</p>
+          <h2>Cuidados <em><span class="amp">&amp;</span> dúvidas</em></h2>
+        </div>
+        <h3 class="subhead">Cuidados antes e depois</h3>
+        <div class="accordion" id="careList"></div>
+        <h3 class="subhead">Perguntas frequentes</h3>
+        <div class="accordion" id="faqList"></div>
+      </section>
+
+      <!-- ===== Local ===== -->
+      <section class="section" id="local">
+        <div class="section__head">
+          <p class="eyebrow">Onde fica</p>
+          <h2>Atendimento <em><span class="amp">&amp;</span> local</em></h2>
+        </div>
+        <div class="place">
+          <div class="place__map" id="map"></div>
+          <div class="place__info">
+            <p class="place__name" data-bind="placeName"></p>
+            <p class="place__addr"><span data-icon="pin"></span><span><span id="addrLine"><span data-bind="address"></span><br></span><span data-bind="city"></span></span></p>
+            <p class="place__note" data-bind="visitNote"></p>
+            <table class="hours" id="hoursTable"></table>
+            <a class="btn btn--primary" id="mapsLink2" target="_blank" rel="noopener"><span data-icon="route"></span> Abrir no Google Maps</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="divider" aria-hidden="true"></span>
+      <p class="footer__brand" data-bind="brand"></p>
+      <div class="footer__links">
+        <a id="igLink" target="_blank" rel="noopener"><span data-icon="instagram"></span><span id="igHandle"></span></a>
+        <a id="waLink2" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span data-bind="phoneDisplay"></span></a>
+      </div>
+      <p class="footer__small">© <span id="year"></span> <span data-bind="brand"></span> · <a href="admin.html" class="footer__admin">Área de Júlia</a></p>
+    </footer>
+  </div>
+
+  <!-- Voltar ao topo -->
+  <button type="button" class="totop" id="toTop" aria-label="Voltar ao topo"><span data-icon="up"></span></button>
+
+  <!-- Barra de agendamento que acompanha a página -->
+  <div class="dock" id="dock">
+    <button type="button" class="dock__card" data-action="book">
+      <span class="dock__medal" aria-hidden="true"><img class="monogram" src="assets/brand/monograma.png" alt=""><span class="dock__count" id="dockCount" hidden></span></span>
+      <span class="dock__info" id="dockInfo" aria-live="polite"></span>
+      <span class="dock__go"><span id="dockGo">Agendar</span> <span data-icon="chevron"></span></span>
+    </button>
+  </div>
+
+  <!-- Janela (agendamento, cursos, depoimentos) -->
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet__grip" aria-hidden="true"></div>
+      <div class="sheet__head">
+        <button class="iconbtn" id="sheetBack" aria-label="Voltar" hidden><span data-icon="back"></span></button>
+        <div class="sheet__titles">
+          <p class="sheet__step" id="sheetStep"></p>
+          <h2 class="sheet__title" id="sheetTitle"></h2>
+        </div>
+        <button class="iconbtn" data-close aria-label="Fechar"><span data-icon="close"></span></button>
+      </div>
+      <div class="sheet__body" id="sheetBody"></div>
+      <div class="sheet__foot" id="sheetFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/prefs.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

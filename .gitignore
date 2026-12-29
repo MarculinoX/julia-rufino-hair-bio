@@ -1,0 +1,14 @@
+# gerados automaticamente
+node_modules/
+dist/
+.wrangler/
+
+# segredos locais
+.env*
+.dev.vars*
+
+# arquivos originais da marca e fotos sem corte (ficam só no computador)
+id-visual/
+
+# cópias de segurança baixadas do painel
+*-site-copia-*.json

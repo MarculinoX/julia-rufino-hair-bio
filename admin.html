@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Área de Júlia · Painel</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fcf8f5">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // aplica tema e animações antes de desenhar a página (padrão: claro, animado)
+    (function (h) {
+      var p = {};
+      try { p = JSON.parse(localStorage.getItem("juliarufino:prefs")) || {}; } catch (e) {}
+      h.dataset.theme = p.theme === "dark" ? "dark" : "light";
+      h.dataset.motion = p.motion === "off" ? "off" : "on";
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Tela de acesso -->
+  <section class="lock" id="lock" hidden>
+    <div class="prefs" data-prefs></div>
+    <div class="lock__card">
+      <div class="lock__medal"><img class="monogram" src="assets/brand/monograma.png" alt=""></div>
+      <h1 class="lock__title">Área de Júlia</h1>
+      <p class="lock__sub" id="lockSub">Digite sua senha para entrar</p>
+      <form id="lockForm">
+        <input type="text" name="username" value="julia" autocomplete="username" hidden>
+        <input class="input lock__pin" id="pass" name="password" type="password" autocomplete="current-password" maxlength="100" placeholder="Senha" aria-label="Senha" required>
+        <p class="lock__err" id="lockErr" role="alert"></p>
+        <button class="btn btn--primary btn--block btn--lg" type="submit" id="lockBtn">Entrar</button>
+      </form>
+      <a class="lock__back" href="index.html">← Voltar para o site</a>
+    </div>
+  </section>
+
+  <!-- Painel -->
+  <div class="app" id="app" hidden>
+    <header class="top">
+      <div class="top__hello">
+        <span class="top__medal"><img class="monogram" src="assets/brand/monograma.png" alt=""></span>
+        <div>
+          <p class="top__small" id="saveState">Tudo salvo</p>
+          <h1 class="top__title" id="viewTitle">Início</h1>
+        </div>
+      </div>
+      <a class="btn btn--soft top__site" href="index.html" target="_blank" rel="noopener"><span data-icon="eye"></span> Ver site</a>
+      <div class="prefs" data-prefs></div>
+    </header>
+
+    <main class="view" id="view"></main>
+
+    <nav class="tabbar" aria-label="Seções do painel">
+      <button data-view="home" aria-current="page"><span data-icon="home"></span>Início</button>
+      <button data-view="services"><span data-icon="list"></span>Serviços</button>
+      <button data-view="gallery"><span data-icon="image"></span>Trabalhos</button>
+      <button data-view="posts"><span data-icon="news"></span>Novidades</button>
+      <button data-view="more"><span data-icon="gear"></span>Mais</button>
+    </nav>
+  </div>
+
+  <!-- Janela de edição -->
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+      <div class="sheet__grip" aria-hidden="true"></div>
+      <div class="sheet__head">
+        <div class="sheet__titles">
+          <p class="sheet__step" id="sheetStep"></p>
+          <h2 class="sheet__title" id="sheetTitle"></h2>
+        </div>
+        <button class="iconbtn" data-close aria-label="Fechar"><span data-icon="close"></span></button>
+      </div>
+      <div class="sheet__body" id="sheetBody"></div>
+      <div class="sheet__foot" id="sheetFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/prefs.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
