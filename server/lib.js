@@ -66,9 +66,27 @@ export async function checkKey(request, db, key) {
 }
 export const keyError = (r) => r === "blocked" ? json({ error: "blocked" }, 429) : json({ error: "wrong" }, 403);
 
+// Lê o corpo aos poucos e para assim que passa do limite, mesmo sem tamanho declarado.
+export async function readBytes(request, max) {
+  if (Number(request.headers.get("content-length")) > max) return null;
+  const parts = [];
+  let size = 0;
+  const reader = request.body?.getReader();
+  while (reader) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) { await reader.cancel(); return null; }
+    parts.push(value);
+  }
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) { out.set(p, at); at += p.byteLength; }
+  return out;
+}
+
 export async function readJson(request, max) {
-  if (Number(request.headers.get("content-length")) > max * 4) return null; // recusa sem ler
-  const txt = await request.text();
-  if (txt.length > max) return null;
-  try { const v = JSON.parse(txt); return v && typeof v === "object" ? v : null; } catch { return null; }
+  const bytes = await readBytes(request, max);
+  if (!bytes) return null;
+  try { const v = JSON.parse(new TextDecoder().decode(bytes)); return v && typeof v === "object" ? v : null; } catch { return null; }
 }

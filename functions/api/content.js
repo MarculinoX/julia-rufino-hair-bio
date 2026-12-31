@@ -7,7 +7,8 @@ function publicView(d) {
     ...d,
     services: on(d.services), gallery: on(d.gallery), testimonials: on(d.testimonials), posts: on(d.posts),
     courses: (d.courses || []).filter((c) => c && c.status !== "hidden"),
-    announcement: d.announcement?.active ? d.announcement : { active: false, text: "", button: "" }
+    announcement: d.announcement?.active ? d.announcement : { active: false, text: "", button: "" },
+    bridal: d.bridal?.active ? d.bridal : { active: false, title: "", text: "", items: [] }
   };
 }
 

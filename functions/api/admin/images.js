@@ -1,4 +1,4 @@
-import { json, randomHex } from "../../../server/lib.js";
+import { json, randomHex, readBytes } from "../../../server/lib.js";
 
 const MAX = 3_000_000;
 function typeOf(b) {
@@ -9,12 +9,11 @@ function typeOf(b) {
 }
 
 export async function onRequestPost({ request, env }) {
-  if (Number(request.headers.get("content-length")) > MAX) return json({ error: "size" }, 413);
-  const buf = await request.arrayBuffer();
-  if (buf.byteLength > MAX) return json({ error: "size" }, 413);
-  const type = typeOf(new Uint8Array(buf, 0, Math.min(12, buf.byteLength)));
+  const buf = await readBytes(request, MAX);
+  if (!buf) return json({ error: "size" }, 413);
+  const type = typeOf(buf);
   if (!type) return json({ error: "invalid" }, 400);
   const id = randomHex(16);
-  await env.FOTOS.put(id, buf, { metadata: { type } });
+  await env.FOTOS.put(id, buf.buffer, { metadata: { type } });
   return json({ url: "/img/" + id });
 }

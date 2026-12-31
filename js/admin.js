@@ -761,6 +761,7 @@
     $("[data-import]").onchange = async (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      const before = D;
       try {
         const data = JSON.parse(await file.text());
         if (!data.profile || !Array.isArray(data.services)) throw new Error("formato");
@@ -768,9 +769,10 @@
         D = SiteStore.complete(data);
         sheet.close(); renderView();
         toast("Restaurando…", 20000);
-        await persist("Cópia restaurada ✓");
+        // relê do servidor, que corrige ou descarta campos inválidos da cópia
+        if (await persist("Cópia restaurada ✓")) D = await SiteStore.loadAdmin();
         renderView();
-      } catch { toast("Esse arquivo não é uma cópia válida do site."); }
+      } catch { if (!dirty) D = before; toast("Esse arquivo não é uma cópia válida do site."); }
     };
     $("[data-reset]").onclick = async () => {
       if (!confirm("Apagar todas as alterações e voltar ao conteúdo original?")) return;
